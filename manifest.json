@@ -1,0 +1,29 @@
+{
+    "manifest_version": 3,
+    "name": "Smart Job Tracker",
+    "version": "1.0",
+    "description": "Save job posts from LinkedIn, Naukri, etc. into Chrome storage and Google Sheets.",
+    "permissions": [
+        "tabs",
+        "storage",
+        "scripting",
+        "activeTab"
+    ],
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.linkedin.com/*",
+                "*://*.naukri.com/*"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ]
+}
